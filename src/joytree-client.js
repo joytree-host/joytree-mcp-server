@@ -11,7 +11,7 @@ const BASE_URL = process.env.JOYTREE_BASE_URL || 'https://joytree.site';
 class JoyTreeClient {
   constructor(apiKey) {
     if (!apiKey || !apiKey.startsWith('jtk_')) {
-      throw new Error('A JoyTree API key (starting with jtk_) is required. Find yours at joytree.site/dashboard/account, or run `joytree apikey show`.');
+      throw new Error('A JoyTree API key (starting with jtk_) is required. Find yours at joytree.site/dashboard/settings, or run `joytree apikey show`.');
     }
     this.apiKey = apiKey;
   }

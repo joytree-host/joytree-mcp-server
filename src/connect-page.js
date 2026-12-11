@@ -28,7 +28,7 @@ const LINK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5
 const CARD_OAUTH = `
   <h2 class="cc-title">Connect JOYTREE to Claude</h2>
   <p>Paste your JOYTREE API key to finish connecting. Find it at
-    <a href="__BASE__/dashboard/account" target="_blank" rel="noopener">joytree.site/dashboard/account</a>,
+    <a href="__BASE__/dashboard/settings" target="_blank" rel="noopener">joytree.site/dashboard/settings</a>,
     or run <code>joytree apikey show</code>. New to connectors? <a href="#guide">Follow the setup guide below</a>.</p>
   <form method="POST" action="/authorize/submit">
     __FIELDS__
