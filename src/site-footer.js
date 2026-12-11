@@ -1,6 +1,6 @@
 'use strict';
 /** The joytree.site footer (green cloth + line art), ported from the main site's edge-footer.js
- *  so the mcp pages carry the same footer. Flat: no borders, radius or shadows. */
+ *  so the mcp pages carry the same footer. */
 const { LOGO_DATA_URI } = require('./assets/logo');
 
 const EDGE_FOOTER_ART = `<svg class="sf-art" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -33,8 +33,293 @@ const EDGE_SOCIAL = {
   linkedin: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>`,
   whatsapp: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 2.1.56 4.06 1.53 5.76L.5 23.5l5.98-1.57a11.3 11.3 0 0 0 5.5 1.4h.01c6.3 0 11.4-5.1 11.4-11.4S18.3.5 12 .5zm0 20.7h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.55.93.95-3.46-.22-.36a9.36 9.36 0 0 1-1.44-5c0-5.18 4.22-9.4 9.41-9.4 2.51 0 4.87.98 6.65 2.76a9.34 9.34 0 0 1 2.75 6.65c0 5.19-4.22 9.4-9.4 9.4zm5.16-7.04c-.28-.14-1.67-.82-1.93-.92-.26-.1-.45-.14-.64.14-.19.28-.73.92-.9 1.11-.17.19-.33.21-.61.07-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.17.19-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.38 0 1.4 1.02 2.76 1.16 2.95.14.19 2.01 3.07 4.87 4.3.68.29 1.21.47 1.62.6.68.22 1.3.19 1.79.11.55-.08 1.67-.68 1.9-1.34.24-.66.24-1.22.17-1.34-.07-.12-.26-.19-.54-.33z"/></svg>`,
 };
+const FOOTER_COLUMNS = [
+ [
+  "GET STARTED",
+  [
+   [
+    "Create Account",
+    "/signup"
+   ],
+   [
+    "Pricing",
+    "/#pricing"
+   ],
+   [
+    "Search Domains",
+    "/whois"
+   ],
+   [
+    "Dashboard",
+    "/dashboard"
+   ]
+  ]
+ ],
+ [
+  "PRODUCT",
+  [
+   [
+    "Deploy",
+    "/deploy"
+   ],
+   [
+    "Databases",
+    "/databases"
+   ],
+   [
+    "Domains",
+    "/domains"
+   ],
+   [
+    "DNS Lookup",
+    "/whois"
+   ],
+   [
+    "Features",
+    "/#how-it-works"
+   ],
+   [
+    "Dashboard tour",
+    "https://docs.joytree.site/#/dashboard-tour"
+   ]
+  ]
+ ],
+ [
+  "DEPLOYMENTS",
+  [
+   [
+    "Deploy from GitHub",
+    "https://docs.joytree.site/#/deploy-github"
+   ],
+   [
+    "Deploy from a folder",
+    "https://docs.joytree.site/#/deploy-upload"
+   ],
+   [
+    "Framework presets",
+    "https://docs.joytree.site/#/deploy-frameworks"
+   ],
+   [
+    "Auto-deploy on push",
+    "https://docs.joytree.site/#/deploy-autodeploy"
+   ],
+   [
+    "Redeploy & rollbacks",
+    "https://docs.joytree.site/#/deploy-redeploy"
+   ],
+   [
+    "Build status & logs",
+    "https://docs.joytree.site/#/deploy-logs-status"
+   ],
+   [
+    "Environment variables",
+    "https://docs.joytree.site/#/projects-env"
+   ],
+   [
+    "Runtime logs",
+    "https://docs.joytree.site/#/projects-runtime-logs"
+   ],
+   [
+    "Firewall",
+    "https://docs.joytree.site/#/projects-firewall"
+   ],
+   [
+    "Cron jobs",
+    "https://docs.joytree.site/#/projects-cron"
+   ]
+  ]
+ ],
+ [
+  "DATABASES",
+  [
+   [
+    "Overview",
+    "https://docs.joytree.site/#/db-overview"
+   ],
+   [
+    "PostgreSQL",
+    "https://docs.joytree.site/#/db-postgres"
+   ],
+   [
+    "MySQL & MariaDB",
+    "https://docs.joytree.site/#/db-mysql"
+   ],
+   [
+    "MongoDB",
+    "https://docs.joytree.site/#/db-mongodb"
+   ],
+   [
+    "Redis",
+    "https://docs.joytree.site/#/db-redis"
+   ],
+   [
+    "Data Browser",
+    "https://docs.joytree.site/#/db-data-browser"
+   ],
+   [
+    "Query Studio",
+    "https://docs.joytree.site/#/db-query-studio"
+   ],
+   [
+    "Data Migration",
+    "https://docs.joytree.site/#/db-migration"
+   ]
+  ]
+ ],
+ [
+  "DOMAINS & DNS",
+  [
+   [
+    "Custom domains",
+    "https://docs.joytree.site/#/domains-custom"
+   ],
+   [
+    "DNS records",
+    "https://docs.joytree.site/#/domains-dns"
+   ],
+   [
+    "Verification",
+    "https://docs.joytree.site/#/domains-verify"
+   ],
+   [
+    "Register a domain",
+    "https://docs.joytree.site/#/domains-register"
+   ],
+   [
+    "Domain transfer",
+    "https://docs.joytree.site/#/domains-transfer"
+   ],
+   [
+    "TLD pricing",
+    "https://docs.joytree.site/#/domains-tlds"
+   ]
+  ]
+ ],
+ [
+  "DEVELOPERS",
+  [
+   [
+    "Documentation",
+    "https://docs.joytree.site/"
+   ],
+   [
+    "Quickstart",
+    "https://docs.joytree.site/#/quickstart"
+   ],
+   [
+    "Install the CLI",
+    "https://docs.joytree.site/#/cli-install"
+   ],
+   [
+    "CLI reference",
+    "https://docs.joytree.site/#/cli-reference"
+   ],
+   [
+    "REST API",
+    "https://docs.joytree.site/#/api-overview"
+   ],
+   [
+    "Errors & rate limits",
+    "https://docs.joytree.site/#/api-errors"
+   ],
+   [
+    "MCP Server",
+    "https://docs.joytree.site/#/mcp-overview"
+   ],
+   [
+    "API Builder",
+    "https://docs.joytree.site/#/dev-flows-overview"
+   ],
+   [
+    "AI Agent",
+    "https://docs.joytree.site/#/agent-overview"
+   ]
+  ]
+ ],
+ [
+  "RESOURCES",
+  [
+   [
+    "GitHub integration",
+    "https://docs.joytree.site/#/github-linking"
+   ],
+   [
+    "Webhooks",
+    "https://docs.joytree.site/#/github-webhooks"
+   ],
+   [
+    "SSH keys",
+    "https://docs.joytree.site/#/ssh-keys"
+   ],
+   [
+    "API keys",
+    "https://docs.joytree.site/#/account-apikey"
+   ],
+   [
+    "Usage & limits",
+    "https://docs.joytree.site/#/account-usage"
+   ],
+   [
+    "Billing",
+    "https://docs.joytree.site/#/account-billing"
+   ]
+  ]
+ ],
+ [
+  "SUPPORT",
+  [
+   [
+    "Help Center",
+    "https://support.joytree.site/"
+   ],
+   [
+    "Contact support",
+    "https://docs.joytree.site/#/account-support"
+   ],
+   [
+    "WhatsApp Community",
+    "https://chat.whatsapp.com/CfTUZ0r6QlW6htOSR0erNv"
+   ],
+   [
+    "support@joytree.site",
+    "mailto:support@joytree.site"
+   ]
+  ]
+ ],
+ [
+  "COMPANY",
+  [
+   [
+    "About Us",
+    "/about"
+   ],
+   [
+    "GitHub",
+    "https://github.com/Joy-tree"
+   ],
+   [
+    "Android App",
+    "/download/android"
+   ],
+   [
+    "Windows App",
+    "/download/windows"
+   ]
+  ]
+ ],
+ [
+  "LEGAL",
+  [
+   [
+    "Privacy Policy",
+    "/privacy"
+   ]
+  ]
+ ]
+];
 function siteFooter(base) {
   const B = String(base || 'https://joytree.site').replace(/\/+$/, '');
+  const abs = (h) => (h.startsWith('/') ? B + h : h);
   const L = (href, text, ext) => `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
   const col = (title, links) => `<div class="sf-col"><div class="sf-title">${title}</div>${links.join('')}</div>`;
   return `<footer class="sf">${EDGE_FOOTER_ART}
@@ -50,11 +335,7 @@ function siteFooter(base) {
       </div>
     </div>
     <div class="sf-cols">
-      ${col('GET STARTED', [L(B + '/signup', 'Create Account'), L(B + '/#pricing', 'Pricing'), L(B + '/whois', 'Search Domains'), L(B + '/domains', 'Domains'), L(B + '/databases', 'Databases'), L(B + '/deploy', 'Deploy'), L(B + '/#how-it-works', 'How It Works'), L(B + '/dashboard', 'Dashboard')])}
-      ${col('PLATFORM', [L(B + '/#how-it-works', 'Features'), L('https://docs.joytree.site', 'Documentation'), L('https://github.com/Joy-tree', 'GitHub', true)])}
-      ${col('SUPPORT', [L('https://support.joytree.site/', 'Help Center', true), L('https://chat.whatsapp.com/CfTUZ0r6QlW6htOSR0erNv', 'WhatsApp Community', true), L('mailto:support@joytree.site', 'support@joytree.site')])}
-      ${col('COMPANY', [L(B + '/about', 'About Us')])}
-      ${col('LEGAL', [L(B + '/privacy', 'Privacy Policy')])}
+      ${FOOTER_COLUMNS.map(([t, ls]) => col(t, ls.map(([text, h]) => L(abs(h), text.replace(/&/g, '&amp;'), /^https?:/.test(h) && !/joytree\.site/.test(h))))).join('')}
     </div>
   </div>
   <div class="sf-bottom"><span>Built by developers, for developers.</span><span>&copy; ${new Date().getFullYear()} JOYTREE</span></div>
@@ -62,24 +343,28 @@ function siteFooter(base) {
 }
 
 const SITE_FOOTER_CSS = `
-/* ── Footer (same content + green cloth as the site footer, flat: no borders, no radius, no shadows) ── */
-.sf{position:relative;overflow:hidden;isolation:isolate;margin-top:8px;padding:44px 22px 196px;background:#05452f;color:rgba(255,255,255,.86)}
-.sf::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.5;pointer-events:none;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/22px 22px}
+/* ── Footer: identical look to joytree.site (green gradient cloth, dotted texture, line art, bordered social buttons, ten link columns) ── */
+.sf{--jf-green:linear-gradient(160deg,#064e3b 0%,#047857 48%,#10b981 120%);position:relative;overflow:hidden;isolation:isolate;margin-top:8px;padding:44px 22px 176px;background:var(--jf-green);color:rgba(255,255,255,.86)}
+.sf::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.5;pointer-events:none;background:radial-gradient(900px 380px at 50% -10%,rgba(255,255,255,.22),transparent 70%),radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/22px 22px}
 .sf-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;z-index:-1;pointer-events:none;color:rgba(255,255,255,.3)}
-.sf-top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:36px 56px;justify-content:space-between}
+.sf-top{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
 .sf-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sf-logo img{display:block;width:28px;height:28px}
+.sf-logo img{display:block;width:28px;height:28px;border-radius:6px}
 .sf-logo span{font-weight:800;font-size:.9rem;letter-spacing:.06em;color:#fff}
-.sf-tag{max-width:34ch;margin:0 0 20px;font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.82)}
-.sf-title{font-weight:700;font-size:.68rem;letter-spacing:.14em;color:#fff;margin-bottom:10px}
-.sf-social{display:flex;gap:8px}
-.sf-social a{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;background:#0a6b4a;color:#fff;border:0;border-radius:0;transition:background .15s,color .15s}
-.sf-social a:hover{background:#fff;color:#047857}
-.sf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;flex:1 1 320px}
-.sf-col a{display:block;padding:4px 0;font-size:.86rem;color:rgba(255,255,255,.88);text-decoration:none;word-break:break-word}
+.sf-tag{max-width:34ch;margin:0 0 20px;font-size:.85rem;line-height:1.6;color:rgba(255,255,255,.82)}
+.sf-title{font-weight:700;font-size:.68rem;letter-spacing:.08em;color:#fff;margin-bottom:12px}
+.sf-social{display:flex;gap:10px}
+.sf-social a{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;box-shadow:0 2px 0 rgba(2,44,34,.35);transition:background .15s,color .15s,border-color .15s}
+.sf-social a:hover{background:#fff;color:#047857;border-color:#fff}
+.sf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.sf-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sf-col .sf-title{margin-bottom:4px}
+.sf-col a{display:block;font-size:.84rem;color:rgba(255,255,255,.88);text-decoration:none;overflow-wrap:anywhere;transition:color .15s}
 .sf-col a:hover{color:#a7f3d0;text-decoration:underline}
-.sf-bottom{max-width:1100px;margin:36px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.78rem;color:rgba(255,255,255,.82)}
-@media (min-width:721px){.sf-cols{grid-template-columns:repeat(5,max-content);justify-content:space-between;flex:1 1 auto}.sf-top{flex-wrap:nowrap}.sf{padding-bottom:210px}.sf-art{height:230px}}
+.sf-bottom{max-width:1180px;margin:36px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.28);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.78rem;color:rgba(255,255,255,.82)}
+@media (min-width:721px) and (max-width:1000px){.sf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:721px){.sf{padding-bottom:210px}.sf-art{height:230px}}
+@media (min-width:1001px){.sf-top{flex-direction:row;gap:36px 48px}.sf-brand{flex:0 0 240px}.sf-cols{flex:1 1 auto;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 28px}}
 `;
 
 module.exports = { siteFooter, SITE_FOOTER_CSS };
